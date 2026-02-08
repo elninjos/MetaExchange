@@ -1,3 +1,8 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿using Console.Infrastructure.FileReaders;
 
-Console.WriteLine("Hello, World!");
+var filePath = Path.Combine(AppContext.BaseDirectory, "Resources", "order_books_data.json");
+var fileReader = new OrderBookFileReader(filePath);
+
+var orderBooks = fileReader.LoadData();
+System.Console.WriteLine($"Loaded {orderBooks.Count} order books.");
+
