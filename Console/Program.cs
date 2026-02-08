@@ -13,12 +13,20 @@ var fileReader = new ExchangeFileReader(filePath);
 var exchanges = fileReader.LoadExchanges(initialBtc, initialEur).ToList();
 System.Console.WriteLine($"Loaded {exchanges.Count} exchanges.");
 
-var orderBooks = fileReader.LoadData();
-System.Console.WriteLine($"Loaded {orderBooks.Count} order books.");
 if (exchanges.Count == 0)
 {
     return;
 }
 
+var provider = new BestOrderProvider(exchanges);
+
+const decimal amountToBuyBtc = 5;
+System.Console.WriteLine($"\n--- SCENARIO: BUY {amountToBuyBtc} BTC ---");
+
 var buyPlan = provider.GetBestOption(OrderType.Buy, amountToBuyBtc);
+
+PrintPlan(buyPlan);
+
+decimal amountToSell = 5;
+System.Console.WriteLine($"\n--- SCENARIO: SELL {amountToSell} BTC ---");
 

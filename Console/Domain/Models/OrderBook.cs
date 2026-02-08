@@ -3,6 +3,6 @@
 public class OrderBook
 {
     public DateTime AcqTime { get; init; }
-    public IReadOnlyList<OrderLevel> Bids { get; set; } = [];
-    public IReadOnlyList<OrderLevel> Asks { get; set; } = [];
+    public IReadOnlyList<OrderBookEntry> Bids { get; set; } = [];
+    public IReadOnlyList<OrderBookEntry> Asks { get; set; } = [];
 }

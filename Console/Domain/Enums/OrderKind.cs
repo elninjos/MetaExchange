@@ -1,4 +1,4 @@
-﻿namespace Console.Domain.Models;
+﻿namespace Console.Domain.Enums;
 
 public enum OrderKind
 {

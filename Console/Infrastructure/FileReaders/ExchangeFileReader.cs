@@ -28,9 +28,6 @@ public sealed class ExchangeFileReader(string filePath) : IExchangeFileReader
             {
                 OrderBook orderBook = ParseLine(fileLine);
                 
-                orderBook.Bids = orderBook.Bids.OrderByDescending(b => b.Order.Price).ToList();
-                orderBook.Asks = orderBook.Asks.OrderBy(a => a.Order.Price).ToList();
-                
                 // There is no defined balance constraints, so I define in Program.cs
                 var exchange = new Exchange(
                     name: $"Exchange_{counter:00}", 

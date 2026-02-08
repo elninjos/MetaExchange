@@ -1,4 +1,6 @@
-﻿namespace Console.Domain.Models;
+﻿using Console.Domain.Enums;
+
+namespace Console.Domain.Models;
 
 public class Order
 {

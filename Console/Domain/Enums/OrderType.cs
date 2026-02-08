@@ -1,4 +1,4 @@
-﻿namespace Console;
+﻿namespace Console.Domain.Enums;
 
 public enum OrderType
 {
