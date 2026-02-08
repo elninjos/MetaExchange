@@ -8,7 +8,6 @@ const int initialBtc = 2;
 const int initialEur = 5000;
 
 var filePath = Path.Combine(AppContext.BaseDirectory, "Resources", "order_books_data.json");
-var fileReader = new OrderBookFileReader(filePath);
 var fileReader = new ExchangeFileReader(filePath);
 
 var exchanges = fileReader.LoadExchanges(initialBtc, initialEur).ToList();
@@ -16,4 +15,10 @@ System.Console.WriteLine($"Loaded {exchanges.Count} exchanges.");
 
 var orderBooks = fileReader.LoadData();
 System.Console.WriteLine($"Loaded {orderBooks.Count} order books.");
+if (exchanges.Count == 0)
+{
+    return;
+}
+
+var buyPlan = provider.GetBestOption(OrderType.Buy, amountToBuyBtc);
 
