@@ -1,6 +1,10 @@
-@WebService_HostAddress = http://localhost:5146
+@WebService_HostAddress = http://localhost:7001
 
-GET {{WebService_HostAddress}}/weatherforecast/
+GET {{WebService_HostAddress}}/api/BestOrderController
 Accept: application/json
+{
+  "type": 0,
+  "amount": 1
+}
 
 ###
