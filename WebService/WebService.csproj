@@ -17,4 +17,8 @@
       </Content>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Console\Console.csproj" />
+    </ItemGroup>
+
 </Project>
