@@ -1,12 +1,29 @@
 ﻿using Console.Domain.Enums;
 using Console.Domain.Models;
+using Console.Infrastructure.FileReaders;
 
 namespace Console.Domain.Services;
 
-public class BestOrderProvider(List<Exchange> exchanges)
+public class BestOrderProvider
 {
+    // There is no defined balance constraints, so I assume that each exchange has 5000€ and 2BTC
+    private const int InitialBtc = 2;
+    private const int InitialEur = 5000;
+    private List<Exchange> _exchanges = [];
+
     public OrderPlan GetBestOption(OrderType orderType, decimal amountNeeded)
     {
+        var filePath = Path.Combine(AppContext.BaseDirectory, "Resources", "order_books_data.json");
+        var fileReader = new ExchangeFileReader(filePath);
+
+        _exchanges = fileReader.LoadExchanges(InitialBtc, InitialEur).ToList();
+        System.Console.WriteLine($"Loaded {_exchanges.Count} exchanges.");
+        
+        if (_exchanges.Count == 0)
+        {
+            return new OrderPlan();
+        }
+        
         var plan = new OrderPlan
         {
             Type = orderType,
@@ -55,7 +72,7 @@ public class BestOrderProvider(List<Exchange> exchanges)
     {
         var candidates = new List<OrderCandidate>();
         
-        foreach (var exchange in exchanges)
+        foreach (var exchange in _exchanges)
         {
             var orderBookEntries = type == OrderType.Buy ? exchange.OrderBook.Asks : exchange.OrderBook.Bids;
             
@@ -72,7 +89,7 @@ public class BestOrderProvider(List<Exchange> exchanges)
 
     private decimal CalculateMaxExecutableAmount(OrderCandidate candidate, OrderType type)
     {
-        var exchange = exchanges.FirstOrDefault(e => e.Id == candidate.ExchangeId);
+        var exchange = _exchanges.FirstOrDefault(e => e.Id == candidate.ExchangeId);
     
         if (exchange == null)
         {
@@ -94,7 +111,7 @@ public class BestOrderProvider(List<Exchange> exchanges)
 
     private void UpdateVirtualBalance(string exchangeId, OrderType type, decimal amount, decimal price)
     {
-        var exchange = exchanges.FirstOrDefault(e => e.Id == exchangeId);
+        var exchange = _exchanges.FirstOrDefault(e => e.Id == exchangeId);
         
         if (exchange == null)
         {
