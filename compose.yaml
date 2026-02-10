@@ -1,0 +1,10 @@
+﻿services:
+  best-order-service:
+    image: best-order-service:latest
+    build:
+      context: .
+      dockerfile: WebService/Dockerfile
+    ports:
+      - "9000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
